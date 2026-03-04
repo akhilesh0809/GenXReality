@@ -1,0 +1,57 @@
+/* about.css */
+.about-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+.about-body p { color: var(--gray); font-size: 0.88rem; line-height: 1.9; }
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.pillar-card {
+  background: var(--black);
+  padding: 2.2rem 1.8rem;
+  transition: background 0.3s;
+  position: relative;
+}
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+  box-shadow: 0 0 8px var(--green);
+}
+.pillar-card:hover::before { transform: scaleX(1); }
+.pillar-card:hover { background: rgba(0,255,26,0.025); }
+
+.pillar-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border-green);
+  color: var(--green);
+  margin-bottom: 1.2rem;
+}
+.pillar-icon svg { width: 20px; height: 20px; }
+.pillar-card h3 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+.pillar-card p { font-size: 0.78rem; color: var(--gray); line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .about-body { grid-template-columns: 1fr; gap: 1.5rem; }
+  .about-pillars { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) { .about-pillars { grid-template-columns: 1fr; } }

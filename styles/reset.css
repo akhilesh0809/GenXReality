@@ -1,0 +1,98 @@
+/* ════════════════════════════════════════════
+   reset.css — Base Reset & Normalization
+   ════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── TYPOGRAPHY ──────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+p {
+  margin: 0;
+}
+
+/* ── MEDIA ───────────────────────────────── */
+img, svg, video, canvas, picture {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── LINKS ───────────────────────────────── */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ── BUTTONS ─────────────────────────────── */
+button {
+  border: none;
+  background: none;
+  cursor: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  -webkit-appearance: none;
+}
+
+/* ── LISTS ───────────────────────────────── */
+ul, ol {
+  list-style: none;
+}
+
+/* ── FORMS ───────────────────────────────── */
+input, textarea, select {
+  font: inherit;
+  color: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+textarea {
+  resize: none;
+}
+
+/* ── TABLE ───────────────────────────────── */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* ── MISC ────────────────────────────────── */
+*, *::before, *::after {
+  border: 0 solid transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 1px solid #00FF1A;
+  outline-offset: 3px;
+}

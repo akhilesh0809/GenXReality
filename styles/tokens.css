@@ -1,0 +1,131 @@
+/* tokens.css — Design system variables */
+:root {
+  --black:    #000000;
+  --dark:     #080808;
+  --dark2:    #0f0f0f;
+  --dark3:    #161616;
+  --green:    #00FF1A;
+  --green-dim: rgba(0, 255, 26, 0.15);
+  --green-glow: 0 0 20px rgba(0,255,26,0.4);
+  --white:    #ffffff;
+  --gray:     rgba(255,255,255,0.55);
+  --gray2:    rgba(255,255,255,0.25);
+  --border:   rgba(255,255,255,0.08);
+  --border-green: rgba(0,255,26,0.2);
+
+  --font-display: 'Ubuntu', monospace;
+  /* --font-mono: 'JetBrains Mono', monospace; */
+  --font-mono: 'Ubuntu', sans-serif;
+  --font-ubuntu: 'Ubuntu', sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 300;
+  line-height: 1.7;
+  cursor: none;
+}
+
+/* Force JetBrains Mono on everything — no browser defaults */
+*, *::before, *::after {
+  font-family: inherit;
+}
+
+/* ── SCROLLBAR ─────── */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--green); }
+::selection { background: var(--green); color: var(--black); }
+
+/* ── CONTAINER ─────── */
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+/* ── SECTION SHARED ── */
+.section {
+  padding: 9rem 0;
+  position: relative;
+}
+.section-dark { background: var(--dark2); }
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 1.2rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 3.5rem;
+}
+
+.section-title em {
+  font-style: normal;
+  color: var(--green);
+  text-shadow: 0 0 40px rgba(0,255,26,0.25);
+}
+
+/* ── BUTTONS ─────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--green);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.9rem 2rem;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0,255,26,0.4);
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.9rem 2rem;
+  border: 1px solid var(--border-green);
+  color: var(--white);
+  transition: border-color 0.2s, color 0.2s, transform 0.2s var(--ease-out);
+}
+.btn-ghost:hover {
+  border-color: var(--green);
+  color: var(--green);
+  transform: translateY(-3px);
+}
+
+/* ── GRAIN ─────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.022;
+  pointer-events: none;
+  z-index: 9999;
+}
